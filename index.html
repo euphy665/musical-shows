@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大湾区音乐剧排期 · 深圳 / 广州 / 东莞 / 珠海</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1 class="app-title">大湾区音乐剧排期</h1>
+    <span class="app-sub">深圳 · 广州 · 东莞 · 珠海</span>
+    <div class="topbar-actions">
+      <button id="btnTheme" class="btn btn-ghost" type="button" title="切换深浅色">深浅色</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="panel" aria-label="筛选条件">
+    <div class="panel-grid">
+      <div class="field">
+        <div class="field-head">
+          <span class="field-title">城市</span>
+          <span class="field-tools">
+            <button id="btnCitiesAll" class="link-btn" type="button">全选</button>
+            <button id="btnCitiesNone" class="link-btn" type="button">清空</button>
+          </span>
+        </div>
+        <div id="cityChecks" class="chips"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-title">剧院</span>
+          <span class="field-tools">
+            <button id="btnTheatersAll" class="link-btn" type="button">全选</button>
+            <button id="btnTheatersNone" class="link-btn" type="button">清空</button>
+          </span>
+        </div>
+        <div id="theaterList" class="theaters"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-title">演出日期</span>
+          <span class="field-tools">
+            <button class="link-btn range-preset" data-preset="all" type="button">全部</button>
+            <button class="link-btn range-preset" data-preset="30d" type="button">近 30 天</button>
+            <button class="link-btn range-preset" data-preset="60d" type="button">近 60 天</button>
+          </span>
+        </div>
+        <div class="date-range">
+          <label class="date-input">
+            <span>从</span>
+            <input id="dateFrom" type="date">
+          </label>
+          <label class="date-input">
+            <span>到</span>
+            <input id="dateTo" type="date">
+          </label>
+        </div>
+        <label class="inline-check">
+          <input id="hidePast" type="checkbox">
+          <span>隐藏已结束的场次</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="field-title">关键词</span>
+        </div>
+        <input id="keyword" class="text-input" type="search" placeholder="搜剧目 / 剧院 / 卡司…" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="操作">
+    <div class="toolbar-left">
+      <label class="inline-check want-filter">
+        <input id="onlyChecked" type="checkbox">
+        <span class="want-filter-icon" aria-hidden="true"></span>
+        <span class="want-filter-text">只显示想看</span>
+      </label>
+      <span id="status" class="status"></span>
+    </div>
+    <div class="toolbar-right">
+      <button id="btnExportWish" class="btn" type="button">导出想看清单</button>
+      <button id="btnClearWish" class="btn btn-danger-ghost" type="button">清空想看</button>
+      <button id="btnData" class="btn btn-ghost" type="button">数据管理</button>
+    </div>
+  </section>
+
+  <section class="table-wrap">
+    <table id="showTable" class="show-table">
+      <thead>
+        <tr>
+          <th class="col-check">想看</th>
+          <th class="col-date">日期</th>
+          <th class="col-time">开场时间</th>
+          <th class="col-title">剧目名称</th>
+          <th class="col-city">城市</th>
+          <th class="col-theater">剧院</th>
+          <th class="col-cast">卡司</th>
+        </tr>
+      </thead>
+      <tbody id="showTbody"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>没有符合条件的场次，试试放宽筛选条件。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-text">
+      <p class="footer-title">关于本站</p>
+      <p>场次信息仅由 <strong>@Euphy</strong> 人工整理上传，可能存在错误或遗漏，请以各剧院 / 主办方官方发布为准。</p>
+      <p>发现错误或想补充信息，欢迎联系小红书 <strong>@Euphy</strong>（小红书号：862653702）或邮箱 <a href="mailto:euphy665@gmail.com">euphy665@gmail.com</a>。</p>
+      <p>如果喜欢本站，或想自己补充信息、自用，可直接从 GitHub 仓库拿走代码和数据，自由修改使用。</p>
+    </div>
+    <figure id="footerQr" class="footer-qr">
+      <img src="assets/xiaohongshu-euphy.jpg" alt="小红书 @Euphy 二维码" width="150" height="206" loading="lazy">
+      <figcaption>扫码在小红书找到 @Euphy</figcaption>
+    </figure>
+  </div>
+</footer>
+
+<dialog id="dataDialog" class="dialog">
+  <form class="dialog-form" method="dialog">
+    <h2 class="dialog-title">数据管理</h2>
+    <p class="dialog-hint">所有人看到的剧目来自 <code>data.js</code>；导入的剧目、想看标记只保存在当前浏览器，不会写回 <code>data.js</code>，别人访问看不见。长期保存请导出 JSON 后写回自己 GitHub 仓库的 <code>data.js</code>。</p>
+    <div class="data-actions">
+      <button id="btnImport" class="btn" type="button">导入 JSON</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+      <button id="btnExportAll" class="btn" type="button">导出全部 JSON</button>
+      <button id="btnReset" class="btn btn-danger-ghost" type="button">恢复默认数据</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" type="button" data-close>关闭</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
