@@ -24,6 +24,9 @@
   --zh: #7c3aed;
   --zh-bg: #f0e8ff;
   --zh-ink: #5b21b6;
+  --zs: #db2777;
+  --zs-bg: #ffe4f1;
+  --zs-ink: #9d174d;
 
   --heart-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
   --heart-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
@@ -53,6 +56,9 @@
   --zh: #b18cff;
   --zh-bg: #2e1f4d;
   --zh-ink: #d7c2ff;
+  --zs: #f472b6;
+  --zs-bg: #43172f;
+  --zs-ink: #ffb8d9;
 }
 
 * { box-sizing: border-box; }
@@ -135,6 +141,7 @@ body {
 .chip[data-city="广州"] { --city: var(--gz); --city-bg: var(--gz-bg); --city-ink: var(--gz-ink); }
 .chip[data-city="东莞"] { --city: var(--dg); --city-bg: var(--dg-bg); --city-ink: var(--dg-ink); }
 .chip[data-city="珠海"] { --city: var(--zh); --city-bg: var(--zh-bg); --city-ink: var(--zh-ink); }
+.chip[data-city="中山"] { --city: var(--zs); --city-bg: var(--zs-bg); --city-ink: var(--zs-ink); }
 
 /* 剧院筛选：按城市分组 */
 .theaters {
@@ -155,6 +162,7 @@ body {
 .theater-group[data-city="广州"] { --city: var(--gz); --city-bg: var(--gz-bg); --city-ink: var(--gz-ink); }
 .theater-group[data-city="东莞"] { --city: var(--dg); --city-bg: var(--dg-bg); --city-ink: var(--dg-ink); }
 .theater-group[data-city="珠海"] { --city: var(--zh); --city-bg: var(--zh-bg); --city-ink: var(--zh-ink); }
+.theater-group[data-city="中山"] { --city: var(--zs); --city-bg: var(--zs-bg); --city-ink: var(--zs-ink); }
 .theater-group-clear {
   border: 0; background: none; padding: 0; margin-left: 4px; cursor: pointer;
   color: var(--text-3); font-size: 12px;
@@ -374,6 +382,7 @@ body {
 .city-tag[data-city="广州"] { --city: var(--gz); --city-bg: var(--gz-bg); --city-ink: var(--gz-ink); }
 .city-tag[data-city="东莞"] { --city: var(--dg); --city-bg: var(--dg-bg); --city-ink: var(--dg-ink); }
 .city-tag[data-city="珠海"] { --city: var(--zh); --city-bg: var(--zh-bg); --city-ink: var(--zh-ink); }
+.city-tag[data-city="中山"] { --city: var(--zs); --city-bg: var(--zs-bg); --city-ink: var(--zs-ink); }
 
 .theater-name { color: var(--text); }
 .cast-text { color: var(--text-2); }

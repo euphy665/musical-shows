@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const CITIES = ['深圳', '广州', '东莞', '珠海'];
+  const CITIES = ['深圳', '广州', '东莞', '珠海', '中山'];
   const THEME_KEY = 'musical-shows:theme:v1';
   const STATE_KEY = 'musical-shows:state:v1';
   const WISH_KEY = 'musical-shows:wishlist:v1';
@@ -92,9 +92,11 @@
   // ---------- 状态 ----------
   const saved = readStore(STATE_KEY, {});
   const savedCities = Array.isArray(saved.cities) ? saved.cities.slice() : CITIES.slice();
-  // 旧版本只保存了三城筛选状态：新增珠海后默认勾选，避免老用户看不到新城市
-  if (saved.citiesVersion !== 2 && savedCities.length && savedCities.indexOf('珠海') === -1) {
-    savedCities.push('珠海');
+  // 旧版本保存的筛选状态：后新增的城市默认勾选，避免老用户看不到新城市
+  if (saved.citiesVersion !== 3 && savedCities.length) {
+    ['珠海', '中山'].forEach(function (city) {
+      if (savedCities.indexOf(city) === -1) savedCities.push(city);
+    });
   }
   const state = {
     cities: new Set(savedCities),
@@ -110,7 +112,7 @@
   function saveState() {
     store(STATE_KEY, {
       cities: Array.from(state.cities),
-      citiesVersion: 2,
+      citiesVersion: 3,
       theaters: Array.from(state.theaters),
       dateFrom: state.dateFrom,
       dateTo: state.dateTo,
