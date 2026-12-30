@@ -86,5 +86,15 @@ window.MUSICAL_SHOWS = [
   { id: "dg6-02", date: "2027-01-09", time: "19:30", title: "潜伏", city: "东莞", theater: "玉兰大剧院", cast: "余则成张弛；翠平王骏迪/张小婉；黎队长赵超凡；站长郝晓辉/王茂蕾", note: "翠平分场轮换" },
   { id: "dg6-03", date: "2027-01-10", time: "14:30", title: "潜伏", city: "东莞", theater: "玉兰大剧院", cast: "余则成张弛；翠平王骏迪/张小婉；黎队长赵超凡；站长郝晓辉/王茂蕾" },
   { id: "dg6-06", date: "2027-07-02", time: "-", title: "宝玉", city: "东莞", theater: "玉兰大剧院", cast: "未宣卡" },
-  { id: "dg6-07", date: "2027-07-03", time: "-", title: "宝玉", city: "东莞", theater: "玉兰大剧院", cast: "未宣卡" }
+  { id: "dg6-07", date: "2027-07-03", time: "-", title: "宝玉", city: "东莞", theater: "玉兰大剧院", cast: "未宣卡" },
+
+   // 
+   { id: "dg6-08", date: "2027-03-13", time: "-", title: "她对此感到厌烦", city: "广州", theater: "广东艺术剧院", cast: "未宣卡" },
+   { id: "dg6-09", date: "2027-03-114", time: "-", title: "她对此感到厌烦", city: "广州", theater: "广东艺术剧院", cast: "未宣卡" },
+   { id: "dg6-10", date: "2027-03-20", time: "-", title: "她对此感到厌烦", city: "珠海", theater: "珠海金湾艺术中心", cast: "未宣卡" },
+   { id: "dg6-11", date: "2027-03-21, time: "-", title: "她对此感到厌烦", city: "珠海", theater: "珠海金湾艺术中心", cast: "未宣卡" },
+   { id: "dg6-12", date: "2027-03-26", time: "-", title: "她对此感到厌烦", city: "中山", theater: "中山文化艺术中心", cast: "未宣卡" },
+   { id: "dg6-13", date: "2027-03-27, time: "-", title: "她对此感到厌烦", city: "中山", theater: "中山文化艺术中心", cast: "未宣卡" },
+
+   
 ];
