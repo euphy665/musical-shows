@@ -92,9 +92,6 @@ window.MUSICAL_SHOWS = [
    { id: "dg6-08", date: "2027-03-13", time: "-", title: "她对此感到厌烦", city: "广州", theater: "广东艺术剧院", cast: "未宣卡" },
    { id: "dg6-09", date: "2027-03-114", time: "-", title: "她对此感到厌烦", city: "广州", theater: "广东艺术剧院", cast: "未宣卡" },
    { id: "dg6-10", date: "2027-03-20", time: "-", title: "她对此感到厌烦", city: "珠海", theater: "珠海金湾艺术中心", cast: "未宣卡" },
-   { id: "dg6-11", date: "2027-03-21, time: "-", title: "她对此感到厌烦", city: "珠海", theater: "珠海金湾艺术中心", cast: "未宣卡" },
-   { id: "dg6-12", date: "2027-03-26", time: "-", title: "她对此感到厌烦", city: "中山", theater: "中山文化艺术中心", cast: "未宣卡" },
-   { id: "dg6-13", date: "2027-03-27, time: "-", title: "她对此感到厌烦", city: "中山", theater: "中山文化艺术中心", cast: "未宣卡" },
-
+   { id: "dg6-11", date: "2027-03-21, time: "-", title: "她对此感到厌烦", city: "珠海", theater: "珠海金湾艺术中心", cast: "未宣卡" }
    
 ];
